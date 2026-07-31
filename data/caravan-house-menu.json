@@ -1,0 +1,735 @@
+{
+  "restaurantId": "a1111111-1111-4111-8111-111111111111",
+  "currency": "USD",
+  "sourceFiles": [
+    "source-menu/menu-soups-salads.png",
+    "source-menu/menu-main-dishes.png",
+    "source-menu/menu-desserts-sides.png"
+  ],
+  "categories": [
+    {
+      "slug": "soups",
+      "sortOrder": 1,
+      "translations": {
+        "en": { "name": "Soups", "description": "Hearty Uzbek soups" },
+        "uz": { "name": "Sho'rvalar", "description": "To'yimli o'zbek sho'rvalari" },
+        "ru": { "name": "Супы", "description": "Сытные узбекские супы" }
+      }
+    },
+    {
+      "slug": "noodles-dumplings",
+      "sortOrder": 2,
+      "translations": {
+        "en": { "name": "Noodles & Dumplings", "description": "Lagman, manti, and steamed specialties" },
+        "uz": { "name": "Lag'mon va manti", "description": "Lag'mon, manti va bug'da pishirilgan taomlar" },
+        "ru": { "name": "Лапша и манты", "description": "Лагман, манты и паровые блюда" }
+      }
+    },
+    {
+      "slug": "specialty",
+      "sortOrder": 3,
+      "translations": {
+        "en": { "name": "Specialty", "description": "Signature platters" },
+        "uz": { "name": "Maxsus taomlar", "description": "Firma taomlari" },
+        "ru": { "name": "Фирменные", "description": "Фирменные блюда" }
+      }
+    },
+    {
+      "slug": "pastries-bread",
+      "sortOrder": 4,
+      "translations": {
+        "en": { "name": "Pastries & Bread", "description": "Fresh baked and fried pastries" },
+        "uz": { "name": "Pirojnoe va non", "description": "Yangi pishiriqlar" },
+        "ru": { "name": "Выпечка и хлеб", "description": "Свежая выпечка" }
+      }
+    },
+    {
+      "slug": "salads",
+      "sortOrder": 5,
+      "translations": {
+        "en": { "name": "Salads", "description": "Fresh and pickled salads" },
+        "uz": { "name": "Salatlar", "description": "Yangi va marinadlangan salatlar" },
+        "ru": { "name": "Салаты", "description": "Свежие и маринованные салаты" }
+      }
+    },
+    {
+      "slug": "main-dishes",
+      "sortOrder": 6,
+      "translations": {
+        "en": { "name": "Main Dishes", "description": "Traditional Uzbek mains" },
+        "uz": { "name": "Asosiy taomlar", "description": "An'anaviy o'zbek taomlari" },
+        "ru": { "name": "Основные блюда", "description": "Традиционные узбекские блюда" }
+      }
+    },
+    {
+      "slug": "fish",
+      "sortOrder": 7,
+      "translations": {
+        "en": { "name": "Fish", "description": "Fried and simmered fish" },
+        "uz": { "name": "Baliq", "description": "Qovurilgan va pishirilgan baliq" },
+        "ru": { "name": "Рыба", "description": "Жареная и тушёная рыба" }
+      }
+    },
+    {
+      "slug": "desserts-beverages",
+      "sortOrder": 8,
+      "translations": {
+        "en": { "name": "Desserts & Beverages", "description": "Drinks, tea, and cakes" },
+        "uz": { "name": "Shirinliklar va ichimliklar", "description": "Ichimliklar, choy va tortlar" },
+        "ru": { "name": "Десерты и напитки", "description": "Напитки, чай и торты" }
+      }
+    },
+    {
+      "slug": "sides",
+      "sortOrder": 9,
+      "translations": {
+        "en": { "name": "Sides", "description": "Snacks and accompaniments" },
+        "uz": { "name": "Qo'shimchalar", "description": "Gazaklar va qo'shimchalar" },
+        "ru": { "name": "Гарниры", "description": "Закуски и дополнения" }
+      }
+    }
+  ],
+  "dishes": [
+    {
+      "slug": "shorva",
+      "sourceMenuNumber": 13,
+      "categorySlug": "soups",
+      "priceCents": 1599,
+      "sortOrder": 13,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 0, "col": 0 },
+      "translations": {
+        "en": { "name": "Sho'rva", "description": "Slow-cooked soup with meat pieces, vegetables, and spices." },
+        "uz": { "name": "Sho'rva", "description": "Go'sht, sabzavot va ziravorlar bilan sekin pishirilgan sho'rva." },
+        "ru": { "name": "Шурпа", "description": "Наваристый суп с мясом, овощами и специями." }
+      }
+    },
+    {
+      "slug": "chuchvara",
+      "sourceMenuNumber": 14,
+      "categorySlug": "soups",
+      "priceCents": 1599,
+      "sortOrder": 14,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 0, "col": 1 },
+      "translations": {
+        "en": { "name": "Chuchvara", "description": "Uzbek mini dumplings soup with meat pieces and added vegetables." },
+        "uz": { "name": "Chuchvara", "description": "Go'shtli mini chuchvara sho'rvasi, sabzavotlar bilan." },
+        "ru": { "name": "Чучвара", "description": "Суп с узбекскими мини-пельменями, мясом и овощами." }
+      }
+    },
+    {
+      "slug": "mastava",
+      "sourceMenuNumber": 15,
+      "categorySlug": "soups",
+      "priceCents": 1399,
+      "sortOrder": 15,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 0, "col": 2 },
+      "translations": {
+        "en": { "name": "Mastava", "description": "Made with meatballs, meat chunks, rice, and added vegetables." },
+        "uz": { "name": "Mastava", "description": "Go'shtli qiyma, go'sht bo'laklari, guruch va sabzavotlar bilan." },
+        "ru": { "name": "Мастава", "description": "С фрикадельками, кусочками мяса, рисом и овощами." }
+      }
+    },
+    {
+      "slug": "meatballs",
+      "sourceMenuNumber": 16,
+      "categorySlug": "soups",
+      "priceCents": 1499,
+      "sortOrder": 16,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 0, "col": 3 },
+      "translations": {
+        "en": { "name": "Meatballs", "description": "Hearty meatballs, meat pieces, and added vegetables." },
+        "uz": { "name": "Kotletli sho'rva", "description": "To'yimli kotletlar, go'sht bo'laklari va sabzavotlar." },
+        "ru": { "name": "Фрикадельки", "description": "Сытные фрикадельки, кусочки мяса и овощи." }
+      }
+    },
+    {
+      "slug": "lagman",
+      "sourceMenuNumber": 17,
+      "categorySlug": "noodles-dumplings",
+      "priceCents": 1799,
+      "sortOrder": 17,
+      "popular": true,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 1, "col": 0 },
+      "translations": {
+        "en": { "name": "Lagman", "description": "Hand-pulled noodles with sliced meat and fresh vegetables." },
+        "uz": { "name": "Lag'mon", "description": "Qo'lda tortilgan noodle, go'sht va yangi sabzavotlar bilan." },
+        "ru": { "name": "Лагман", "description": "Лапша ручной работы с мясом и свежими овощами." }
+      }
+    },
+    {
+      "slug": "fried-lagman",
+      "sourceMenuNumber": 18,
+      "categorySlug": "noodles-dumplings",
+      "priceCents": 1799,
+      "sortOrder": 18,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 1, "col": 1 },
+      "translations": {
+        "en": { "name": "Fried Lagman", "description": "Traditional stir-fried noodles with beef, onions, peppers, and vegetables." },
+        "uz": { "name": "Qovurilgan lag'mon", "description": "Mol go'shti, piyoz, qalampir va sabzavotlar bilan qovurilgan noodle." },
+        "ru": { "name": "Жареный лагман", "description": "Традиционная жареная лапша с говядиной, луком и овощами." }
+      }
+    },
+    {
+      "slug": "manti",
+      "sourceMenuNumber": 19,
+      "categorySlug": "noodles-dumplings",
+      "priceCents": 1799,
+      "sortOrder": 19,
+      "portion": "5 pcs",
+      "popular": true,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 1, "col": 2 },
+      "translations": {
+        "en": { "name": "Manti", "description": "5-piece handmade dumplings filled with chopped meat, onions, and spices." },
+        "uz": { "name": "Manti", "description": "5 dona qo'lda yasalgan manti — maydalangan go'sht, piyoz va ziravorlar." },
+        "ru": { "name": "Манты", "description": "5 шт. домашних мантов с мясом, луком и специями." }
+      }
+    },
+    {
+      "slug": "khonim",
+      "sourceMenuNumber": 20,
+      "categorySlug": "noodles-dumplings",
+      "priceCents": 1599,
+      "sortOrder": 20,
+      "vegetarian": true,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 1, "col": 3 },
+      "translations": {
+        "en": { "name": "Khonim", "description": "Steamed rolls filled with potatoes and onions." },
+        "uz": { "name": "Xonim", "description": "Kartoshka va piyozli bug'da pishirilgan rulonlar." },
+        "ru": { "name": "Ханум", "description": "Паровые рулеты с картофелем и луком." }
+      }
+    },
+    {
+      "slug": "beshbarmak",
+      "sourceMenuNumber": 21,
+      "categorySlug": "specialty",
+      "priceCents": 4199,
+      "sortOrder": 21,
+      "popular": true,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 2, "col": 0 },
+      "translations": {
+        "en": { "name": "Beshbarmak", "description": "Handmade dough sheets with tender beef, onions, and broth." },
+        "uz": { "name": "Beshbarmoq", "description": "Qo'lda yasalgan xamir, yumshoq mol go'shti, piyoz va sho'rva." },
+        "ru": { "name": "Бешбармак", "description": "Домашнее тесто с нежной говядиной, луком и бульоном." }
+      }
+    },
+    {
+      "slug": "samosa",
+      "sourceMenuNumber": 22,
+      "categorySlug": "pastries-bread",
+      "priceCents": 499,
+      "sortOrder": 22,
+      "unit": "each",
+      "sourcePage": "soups-salads",
+      "grid": { "row": 2, "col": 1 },
+      "translations": {
+        "en": { "name": "Samosa", "description": "Flaky layered pastry filled with chopped meat, onions, and spices." },
+        "uz": { "name": "Somsa", "description": "Maydalangan go'sht, piyoz va ziravorli qatlamli somsa." },
+        "ru": { "name": "Самса", "description": "Слоеная самса с мясом, луком и специями." }
+      }
+    },
+    {
+      "slug": "cheborek",
+      "sourceMenuNumber": 23,
+      "categorySlug": "pastries-bread",
+      "priceCents": 799,
+      "sortOrder": 23,
+      "unit": "each",
+      "sourcePage": "soups-salads",
+      "grid": { "row": 2, "col": 2 },
+      "translations": {
+        "en": { "name": "Cheborek", "description": "Fried pastry filled with ground meat and onions." },
+        "uz": { "name": "Cheburek", "description": "Qiyma go'sht va piyozli qovurilgan pirojnoe." },
+        "ru": { "name": "Чебурек", "description": "Жареный чебурек с фаршем и луком." }
+      }
+    },
+    {
+      "slug": "bread",
+      "sourceMenuNumber": 24,
+      "categorySlug": "pastries-bread",
+      "priceCents": 499,
+      "sortOrder": 24,
+      "vegetarian": true,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 2, "col": 3 },
+      "translations": {
+        "en": { "name": "Bread", "description": "Traditional freshly baked Uzbek bread." },
+        "uz": { "name": "Non", "description": "An'anaviy yangi pishirilgan o'zbek noni." },
+        "ru": { "name": "Лепёшка", "description": "Традиционный свежеиспечённый узбекский хлеб." }
+      }
+    },
+    {
+      "slug": "markovcha",
+      "sourceMenuNumber": 25,
+      "categorySlug": "salads",
+      "priceCents": 799,
+      "sortOrder": 25,
+      "vegetarian": true,
+      "spicy": true,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 3, "col": 0 },
+      "translations": {
+        "en": { "name": "Markovcha", "description": "Shredded carrots seasoned with spices." },
+        "uz": { "name": "Markovcha", "description": "Ziravorli maydalangan sabzi salati." },
+        "ru": { "name": "Морковь по-корейски", "description": "Натёртая морковь со специями." }
+      }
+    },
+    {
+      "slug": "cabbage-salad",
+      "sourceMenuNumber": 26,
+      "categorySlug": "salads",
+      "priceCents": 799,
+      "sortOrder": 26,
+      "vegetarian": true,
+      "spicy": true,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 3, "col": 1 },
+      "translations": {
+        "en": { "name": "Cabbage Salad", "description": "Pickled cabbage and cucumbers with spicy sauce and seasonings." },
+        "uz": { "name": "Karam salati", "description": "Achchiq sousli marinadlangan karam va bodring." },
+        "ru": { "name": "Салат из капусты", "description": "Маринованная капуста и огурцы с острым соусом." }
+      }
+    },
+    {
+      "slug": "achichuk-salad",
+      "sourceMenuNumber": 27,
+      "categorySlug": "salads",
+      "priceCents": 799,
+      "sortOrder": 27,
+      "vegetarian": true,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 3, "col": 2 },
+      "translations": {
+        "en": { "name": "Achichuk Salad", "description": "Fresh tomatoes, cucumbers, and onions." },
+        "uz": { "name": "Achchiq-chuchuk", "description": "Yangi pomidor, bodring va piyoz." },
+        "ru": { "name": "Ачичук", "description": "Свежие помидоры, огурцы и лук." }
+      }
+    },
+    {
+      "slug": "mixed-pickles",
+      "sourceMenuNumber": 28,
+      "categorySlug": "salads",
+      "priceCents": 799,
+      "sortOrder": 28,
+      "vegetarian": true,
+      "sourcePage": "soups-salads",
+      "grid": { "row": 3, "col": 3 },
+      "translations": {
+        "en": { "name": "Mixed Pickles", "description": "Pickled cucumbers & tomatoes." },
+        "uz": { "name": "Aralash tuzlama", "description": "Tuzlangan bodring va pomidor." },
+        "ru": { "name": "Ассорти солений", "description": "Маринованные огурцы и помидоры." }
+      }
+    },
+    {
+      "slug": "osh-palov",
+      "sourceMenuNumber": 1,
+      "categorySlug": "main-dishes",
+      "priceCents": 1799,
+      "sortOrder": 1,
+      "popular": true,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 0, "col": 0 },
+      "translations": {
+        "en": { "name": "Osh Palov", "description": "Traditional Uzbek rice dish with meat, carrots, onions, and spices." },
+        "uz": { "name": "Osh palov", "description": "Go'sht, sabzi, piyoz va ziravorli an'anaviy o'zbek oshi." },
+        "ru": { "name": "Плов", "description": "Традиционный узбекский плов с мясом, морковью, луком и специями." }
+      }
+    },
+    {
+      "slug": "kazan-kabab",
+      "sourceMenuNumber": 2,
+      "categorySlug": "main-dishes",
+      "priceCents": 2499,
+      "sortOrder": 2,
+      "popular": true,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 0, "col": 1 },
+      "translations": {
+        "en": { "name": "Kazan Kabab", "description": "Tender lamb shank fried with potatoes." },
+        "uz": { "name": "Qozon kabob", "description": "Kartoshka bilan qovurilgan yumshoq qo'y bud." },
+        "ru": { "name": "Казан-кебаб", "description": "Нежная баранья голень, обжаренная с картофелем." }
+      }
+    },
+    {
+      "slug": "golubtsi",
+      "sourceMenuNumber": 3,
+      "categorySlug": "main-dishes",
+      "priceCents": 1599,
+      "sortOrder": 3,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 0, "col": 2 },
+      "translations": {
+        "en": { "name": "Golubtsi", "description": "Stuffed peppers with a mix of rice and ground meat, cooked with vegetables." },
+        "uz": { "name": "Golubtsi", "description": "Guruch va qiyma go'shtli to'ldirilgan qalampir, sabzavotlar bilan." },
+        "ru": { "name": "Голубцы", "description": "Фаршированный перец с рисом и мясом, тушёный с овощами." }
+      }
+    },
+    {
+      "slug": "gosht-say",
+      "sourceMenuNumber": 4,
+      "categorySlug": "main-dishes",
+      "priceCents": 1699,
+      "sortOrder": 4,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 0, "col": 3 },
+      "translations": {
+        "en": { "name": "Go'sht-say", "description": "Thin-sliced meat marinated in soy sauce, stir-fried with fresh vegetables." },
+        "uz": { "name": "Go'sht-say", "description": "Soya sousida marinadlangan yupqa go'sht, sabzavotlar bilan qovurilgan." },
+        "ru": { "name": "Гушт-сай", "description": "Тонко нарезанное мясо в соевом соусе, обжаренное с овощами." }
+      }
+    },
+    {
+      "slug": "dapanji",
+      "sourceMenuNumber": 5,
+      "categorySlug": "main-dishes",
+      "priceCents": 1499,
+      "sortOrder": 5,
+      "spicy": true,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 1, "col": 0 },
+      "translations": {
+        "en": { "name": "Dapanji", "description": "Chicken pieces with potatoes, vegetables, and spices." },
+        "uz": { "name": "Dapanji", "description": "Tovuq go'shti, kartoshka, sabzavot va ziravorlar." },
+        "ru": { "name": "Дапанджи", "description": "Курица с картофелем, овощами и специями." }
+      }
+    },
+    {
+      "slug": "whole-fish-with-vegetables",
+      "sourceMenuNumber": 6,
+      "categorySlug": "fish",
+      "priceCents": 2699,
+      "sortOrder": 6,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 1, "col": 1 },
+      "translations": {
+        "en": { "name": "Whole Fish with Vegetables", "description": "Whole fish pan-fried and then simmered with fresh vegetables." },
+        "uz": { "name": "Butun baliq sabzavot bilan", "description": "Tovada qovurilgan, keyin sabzavotlar bilan pishirilgan butun baliq." },
+        "ru": { "name": "Рыба целиком с овощами", "description": "Целая рыба, обжаренная и тушёная со свежими овощами." }
+      }
+    },
+    {
+      "slug": "fried-tilapia-fish",
+      "sourceMenuNumber": 7,
+      "categorySlug": "fish",
+      "priceCents": 1799,
+      "sortOrder": 7,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 1, "col": 2 },
+      "translations": {
+        "en": { "name": "Fried Tilapia Fish", "description": "Breaded tilapia fillet, yellow rice, fresh salad." },
+        "uz": { "name": "Qovurilgan tilapiya", "description": "Pane tilapiya file, sariq guruch, yangi salat." },
+        "ru": { "name": "Жареная тилапия", "description": "Филе тилапии в панировке, жёлтый рис, свежий салат." }
+      }
+    },
+    {
+      "slug": "fried-salmon-fish",
+      "sourceMenuNumber": 8,
+      "categorySlug": "fish",
+      "priceCents": 2199,
+      "sortOrder": 8,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 1, "col": 3 },
+      "translations": {
+        "en": { "name": "Fried Salmon Fish", "description": "Breaded salmon fillet, yellow rice, fresh salad." },
+        "uz": { "name": "Qovurilgan losos", "description": "Pane losos file, sariq guruch, yangi salat." },
+        "ru": { "name": "Жареный лосось", "description": "Филе лосося в панировке, жёлтый рис, свежий салат." }
+      }
+    },
+    {
+      "slug": "bifshteks",
+      "sourceMenuNumber": 9,
+      "categorySlug": "main-dishes",
+      "priceCents": 1599,
+      "sortOrder": 9,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 2, "col": 0 },
+      "translations": {
+        "en": { "name": "Bifshteks", "description": "Beef patties, buckwheat, mashed potatoes, red sauce." },
+        "uz": { "name": "Bifshteks", "description": "Mol go'shti kotleti, grechka, pyure, qizil sous." },
+        "ru": { "name": "Бифштекс", "description": "Говяжьи котлеты, гречка, пюре, красный соус." }
+      }
+    },
+    {
+      "slug": "jiz-biz",
+      "sourceMenuNumber": 10,
+      "categorySlug": "main-dishes",
+      "priceCents": 2399,
+      "sortOrder": 10,
+      "popular": true,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 2, "col": 1 },
+      "translations": {
+        "en": { "name": "Jiz Biz", "description": "Assorted grilled lamb cuts served with fresh sliced onions only." },
+        "uz": { "name": "Jiz-biz", "description": "Qovurilgan qo'y go'shti turli qismlari, yangi piyoz bilan." },
+        "ru": { "name": "Джиз-биз", "description": "Ассорти жареной баранины только со свежим луком." }
+      }
+    },
+    {
+      "slug": "chicken-kiev",
+      "sourceMenuNumber": 11,
+      "categorySlug": "main-dishes",
+      "priceCents": 1499,
+      "sortOrder": 11,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 2, "col": 2 },
+      "translations": {
+        "en": { "name": "Chicken Kiev", "description": "Chicken breast stuffed with cheese, yellow rice, and fresh salad." },
+        "uz": { "name": "Kotlet po-kievski", "description": "Pishloqli tovuq ko'kragi, sariq guruch va yangi salat." },
+        "ru": { "name": "Котлета по-киевски", "description": "Куриная грудка с сыром, жёлтый рис и свежий салат." }
+      }
+    },
+    {
+      "slug": "shawarma",
+      "sourceMenuNumber": 12,
+      "categorySlug": "main-dishes",
+      "priceCents": 1599,
+      "sortOrder": 12,
+      "sourcePage": "main-dishes",
+      "grid": { "row": 2, "col": 3 },
+      "translations": {
+        "en": { "name": "Shawarma", "description": "Stuffed with grilled meat, vegetables, and house sauce wrapped in flatbread." },
+        "uz": { "name": "Shaurma", "description": "Qovurilgan go'sht, sabzavot va uy sousi bilan non o'ramasi." },
+        "ru": { "name": "Шаурма", "description": "С жареным мясом, овощами и фирменным соусом в лепёшке." }
+      }
+    },
+    {
+      "slug": "mojito",
+      "sourceMenuNumber": null,
+      "categorySlug": "desserts-beverages",
+      "priceCents": 399,
+      "sortOrder": 30,
+      "unit": "can",
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 0, "col": 0 },
+      "cols": 4,
+      "rows": 2,
+      "needsReview": true,
+      "reviewNotes": "Labeled Mojito on menu; image shows mixed La Kuba flavored cans.",
+      "translations": {
+        "en": { "name": "Mojito", "description": "Flavored canned mojito-style soft drink." },
+        "uz": { "name": "Mojito", "description": "Bankadagi mojito uslubidagi ichimlik." },
+        "ru": { "name": "Мохито", "description": "Газированный напиток мохито в банке." }
+      }
+    },
+    {
+      "slug": "soft-drinks",
+      "sourceMenuNumber": null,
+      "categorySlug": "desserts-beverages",
+      "priceCents": 199,
+      "sortOrder": 31,
+      "unit": "can",
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 0, "col": 1 },
+      "cols": 4,
+      "rows": 2,
+      "translations": {
+        "en": { "name": "Soft Drinks", "description": "Assorted canned soft drinks." },
+        "uz": { "name": "Gazli ichimliklar", "description": "Turli bankadagi gazli ichimliklar." },
+        "ru": { "name": "Газированные напитки", "description": "Ассорти газированных напитков в банках." }
+      }
+    },
+    {
+      "slug": "borjomi",
+      "sourceMenuNumber": null,
+      "categorySlug": "desserts-beverages",
+      "priceCents": 399,
+      "sortOrder": 32,
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 0, "col": 2 },
+      "cols": 4,
+      "rows": 2,
+      "translations": {
+        "en": { "name": "Borjomi", "description": "Georgian mineral water." },
+        "uz": { "name": "Borjomi", "description": "Gruziya mineral suvi." },
+        "ru": { "name": "Боржоми", "description": "Грузинская минеральная вода." }
+      }
+    },
+    {
+      "slug": "pellegrino",
+      "sourceMenuNumber": null,
+      "categorySlug": "desserts-beverages",
+      "priceCents": 299,
+      "sortOrder": 33,
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 0, "col": 3 },
+      "cols": 4,
+      "rows": 2,
+      "translations": {
+        "en": { "name": "Pellegrino", "description": "Sparkling mineral water." },
+        "uz": { "name": "Pellegrino", "description": "Gazli mineral suv." },
+        "ru": { "name": "San Pellegrino", "description": "Газированная минеральная вода." }
+      }
+    },
+    {
+      "slug": "compote",
+      "sourceMenuNumber": null,
+      "categorySlug": "desserts-beverages",
+      "priceCents": 299,
+      "sortOrder": 34,
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 1, "col": 0 },
+      "cols": 4,
+      "rows": 2,
+      "translations": {
+        "en": { "name": "Compote", "description": "Traditional fruit compote." },
+        "uz": { "name": "Kompot", "description": "An'anaviy mevali kompot." },
+        "ru": { "name": "Компот", "description": "Традиционный фруктовый компот." }
+      }
+    },
+    {
+      "slug": "tea-pot",
+      "sourceMenuNumber": null,
+      "categorySlug": "desserts-beverages",
+      "priceCents": 499,
+      "sortOrder": 35,
+      "portion": "pot",
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 1, "col": 1 },
+      "cols": 4,
+      "rows": 2,
+      "translations": {
+        "en": { "name": "Tea Pot", "description": "Pot of traditional tea served with cups." },
+        "uz": { "name": "Choy", "description": "Choynakda an'anaviy choy." },
+        "ru": { "name": "Чайник чая", "description": "Чайник традиционного чая с пиалами." }
+      }
+    },
+    {
+      "slug": "napoleon-cake",
+      "sourceMenuNumber": null,
+      "categorySlug": "desserts-beverages",
+      "priceCents": 799,
+      "sortOrder": 36,
+      "vegetarian": true,
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 1, "col": 2 },
+      "cols": 4,
+      "rows": 2,
+      "translations": {
+        "en": { "name": "Napoleon Cake", "description": "Layered flaky pastry cake." },
+        "uz": { "name": "Napoleon torti", "description": "Qatlamli Napoleon torti." },
+        "ru": { "name": "Торт Наполеон", "description": "Слоёный торт Наполеон." }
+      }
+    },
+    {
+      "slug": "honey-cake",
+      "sourceMenuNumber": null,
+      "categorySlug": "desserts-beverages",
+      "priceCents": 799,
+      "sortOrder": 37,
+      "vegetarian": true,
+      "popular": true,
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 1, "col": 3 },
+      "cols": 4,
+      "rows": 2,
+      "translations": {
+        "en": { "name": "Honey Cake", "description": "Traditional layered honey cake." },
+        "uz": { "name": "Asal torti", "description": "An'anaviy qatlamli asal torti." },
+        "ru": { "name": "Медовик", "description": "Традиционный медовый торт." }
+      }
+    },
+    {
+      "slug": "qurt",
+      "sourceMenuNumber": null,
+      "categorySlug": "sides",
+      "priceCents": 399,
+      "sortOrder": 40,
+      "vegetarian": true,
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 0, "col": 0 },
+      "cols": 4,
+      "rows": 1,
+      "section": "sides",
+      "translations": {
+        "en": { "name": "Qurt", "description": "Dried yogurt balls." },
+        "uz": { "name": "Qurt", "description": "Quritilgan qurt." },
+        "ru": { "name": "Курт", "description": "Сушёные шарики из кисломолочного продукта." }
+      }
+    },
+    {
+      "slug": "sunflower-seeds",
+      "sourceMenuNumber": null,
+      "categorySlug": "sides",
+      "priceCents": 499,
+      "sortOrder": 41,
+      "vegetarian": true,
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 0, "col": 1 },
+      "cols": 4,
+      "rows": 1,
+      "section": "sides",
+      "translations": {
+        "en": { "name": "Sunflower Seeds", "description": "Roasted sunflower seeds." },
+        "uz": { "name": "Kungaboqar urug'i", "description": "Qovurilgan kungaboqar urug'i." },
+        "ru": { "name": "Семечки", "description": "Жареные семечки подсолнечника." }
+      }
+    },
+    {
+      "slug": "adjika",
+      "sourceMenuNumber": null,
+      "categorySlug": "sides",
+      "priceCents": 749,
+      "sortOrder": 42,
+      "vegetarian": true,
+      "spicy": true,
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 0, "col": 2 },
+      "cols": 4,
+      "rows": 1,
+      "section": "sides",
+      "translations": {
+        "en": { "name": "Adjika", "description": "Spicy vegetable pepper sauce." },
+        "uz": { "name": "Adjika", "description": "Achchiq sabzavotli sous." },
+        "ru": { "name": "Аджика", "description": "Острая овощная аджика." }
+      }
+    },
+    {
+      "slug": "unsweetened-yogurt",
+      "sourceMenuNumber": null,
+      "categorySlug": "sides",
+      "priceCents": 499,
+      "sortOrder": 43,
+      "vegetarian": true,
+      "sourcePage": "desserts-sides",
+      "grid": { "row": 0, "col": 3 },
+      "cols": 4,
+      "rows": 1,
+      "section": "sides",
+      "translations": {
+        "en": { "name": "Unsweetened Yogurt", "description": "Plain yogurt drink." },
+        "uz": { "name": "Shirinsiz yogurt", "description": "Oddiy yogurt ichimligi." },
+        "ru": { "name": "Несладкий йогурт", "description": "Несладкий йогуртный напиток." }
+      }
+    }
+  ],
+  "unclear": [
+    {
+      "item": "Mojito",
+      "issue": "Menu label says Mojito but photo shows multiple La Kuba flavored cans (pomegranate, strawberry, lime).",
+      "action": "Needs manual review"
+    },
+    {
+      "item": "Soft Drinks",
+      "issue": "Exact available brands may vary; menu shows Pepsi, Coke, Diet Coke, Fanta, Sprite, Dr Pepper.",
+      "action": "Confirm stock with restaurant"
+    },
+    {
+      "item": "Working hours",
+      "issue": "Not printed on menu pages; placeholder hours seeded in settings.",
+      "action": "Needs manual review"
+    },
+    {
+      "item": "Secondary phone",
+      "issue": "Provided by brief as +1 234-402-0202; not on printed menu.",
+      "action": "Confirm with restaurant"
+    }
+  ]
+}

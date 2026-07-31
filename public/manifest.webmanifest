@@ -1,0 +1,13 @@
+﻿{
+  "name": "Caravan House",
+  "short_name": "Caravan",
+  "description": "Halal Uzbek & Central Asian Cuisine digital menu",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFEF9",
+  "theme_color": "#1B5E3B",
+  "icons": [
+    { "src": "/brand/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/brand/icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}

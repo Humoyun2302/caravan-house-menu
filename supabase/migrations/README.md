@@ -1,0 +1,2 @@
+﻿-- See applied migrations on project jnqlmgfrxkwvbgpxfgar
+-- initial_schema, rls_policies_and_storage, seed categories/dishes, admin user
