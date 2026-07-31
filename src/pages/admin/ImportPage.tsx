@@ -1,7 +1,9 @@
 import { useEffect, useState } from 'react'
+import { FileText, Terminal } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/contexts/AuthContext'
 import { useTranslation } from '@/lib/i18n'
+import { EmptyState, LoadingSkeleton, PageHeader, SectionCard, StatusBadge } from '@/components/ui'
 
 export default function ImportPage() {
   const { t } = useTranslation()
@@ -9,10 +11,12 @@ export default function ImportPage() {
   const rid = profile?.restaurant_id
   const [needsReview, setNeedsReview] = useState<{ id: string; slug: string; review_notes: string | null; name: string }[]>([])
   const [report, setReport] = useState<string>('')
+  const [loading, setLoading] = useState(true)
 
   useEffect(() => {
     if (!rid) return
     void (async () => {
+      setLoading(true)
       const { data } = await supabase
         .from('dishes')
         .select('id, slug, review_notes, dish_translations(language, name)')
@@ -29,6 +33,7 @@ export default function ImportPage() {
           }
         }),
       )
+      setLoading(false)
     })()
     void fetch('/docs/menu-import-report.md')
       .then((r) => (r.ok ? r.text() : ''))
@@ -37,26 +42,54 @@ export default function ImportPage() {
   }, [rid])
 
   return (
-    <div className="space-y-4">
-      <h1 className="font-[family-name:var(--font-heading)] text-3xl">{t.admin.import}</h1>
-      <div className="rounded-2xl bg-white p-5 shadow-sm text-sm leading-relaxed">
-        <p>Menu import is idempotent. Re-run locally:</p>
-        <pre className="mt-2 overflow-x-auto rounded-xl bg-[var(--color-cream)] p-3 text-xs">npm run process:images{'\n'}npm run import:menu</pre>
-        <p className="mt-3">Source of truth: <code>data/caravan-house-menu.json</code> and <code>docs/menu-import-report.md</code>.</p>
-      </div>
-      <div className="rounded-2xl bg-white p-5 shadow-sm">
-        <h2 className="font-[family-name:var(--font-heading)] text-xl">Needs manual review ({needsReview.length})</h2>
-        <ul className="mt-3 space-y-2 text-sm">
-          {needsReview.map((d) => (
-            <li key={d.id}>
-              <strong>{d.name}</strong> — {d.review_notes || 'Needs manual review'}
-            </li>
-          ))}
-          {needsReview.length === 0 && <li>None</li>}
-        </ul>
-      </div>
+    <div className="space-y-5">
+      <PageHeader
+        title={t.admin.import}
+        subtitle="Idempotent menu import tools and dishes flagged for manual review."
+      />
+
+      <SectionCard title="Local import commands" description="Run these from the project root with valid Supabase credentials.">
+        <div className="flex items-start gap-3 rounded-xl bg-cream px-4 py-3">
+          <Terminal className="mt-0.5 h-4 w-4 shrink-0 text-green" />
+          <pre className="overflow-x-auto text-xs leading-relaxed text-brown sm:text-sm">
+            npm run process:images{'\n'}npm run import:menu
+          </pre>
+        </div>
+        <p className="mt-3 text-sm text-brown-muted">
+          Source of truth: <code className="rounded bg-cream px-1.5 py-0.5 text-xs">data/caravan-house-menu.json</code> and{' '}
+          <code className="rounded bg-cream px-1.5 py-0.5 text-xs">docs/menu-import-report.md</code>.
+        </p>
+      </SectionCard>
+
+      <SectionCard
+        title="Needs manual review"
+        description={`${needsReview.length} dish${needsReview.length === 1 ? '' : 'es'} flagged`}
+      >
+        {loading ? (
+          <LoadingSkeleton rows={2} />
+        ) : needsReview.length === 0 ? (
+          <EmptyState title="All clear" description="No dishes currently need review." className="border-0 shadow-none py-8" />
+        ) : (
+          <ul className="divide-y divide-border">
+            {needsReview.map((d) => (
+              <li key={d.id} className="flex flex-col gap-1 py-3 first:pt-0 last:pb-0 sm:flex-row sm:items-center sm:justify-between">
+                <div className="min-w-0">
+                  <p className="font-medium text-brown">{d.name}</p>
+                  <p className="text-xs text-brown-muted">{d.review_notes || 'Needs manual review'}</p>
+                </div>
+                <StatusBadge tone="warning">Review</StatusBadge>
+              </li>
+            ))}
+          </ul>
+        )}
+      </SectionCard>
+
       {report && (
-        <pre className="max-h-96 overflow-auto rounded-2xl bg-white p-4 text-xs shadow-sm whitespace-pre-wrap">{report}</pre>
+        <SectionCard title="Import report" action={<FileText className="h-4 w-4 text-brown-muted" />}>
+          <pre className="max-h-96 overflow-auto whitespace-pre-wrap rounded-xl bg-cream p-4 text-xs leading-relaxed text-brown">
+            {report}
+          </pre>
+        </SectionCard>
       )}
     </div>
   )

@@ -1,7 +1,20 @@
 import { useEffect, useState } from 'react'
+import {
+  Eye,
+  EyeOff,
+  FolderOpen,
+  ImageOff,
+  Languages,
+  MessageSquare,
+  ShoppingBag,
+  UtensilsCrossed,
+  Ban,
+} from 'lucide-react'
+import { Link } from 'react-router-dom'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/contexts/AuthContext'
 import { useTranslation } from '@/lib/i18n'
+import { EmptyState, LoadingSkeleton, PageHeader, StatCard, Button } from '@/components/ui'
 
 type Stats = {
   total: number
@@ -36,7 +49,11 @@ export default function DashboardPage() {
           await Promise.all([
             supabase.from('dishes').select('id, published, sold_out, popular, archived_at').eq('restaurant_id', rid),
             supabase.from('categories').select('id').eq('restaurant_id', rid).is('archived_at', null),
-            supabase.from('reviews').select('id', { count: 'exact', head: true }).eq('restaurant_id', rid).eq('status', 'pending'),
+            supabase
+              .from('reviews')
+              .select('id', { count: 'exact', head: true })
+              .eq('restaurant_id', rid)
+              .eq('status', 'pending'),
             supabase
               .from('analytics_events')
               .select('id', { count: 'exact', head: true })
@@ -92,45 +109,80 @@ export default function DashboardPage() {
 
   const cards = stats
     ? [
-        { label: 'Total dishes', value: stats.total },
-        { label: 'Published', value: stats.published },
-        { label: 'Hidden', value: stats.hidden },
-        { label: 'Sold out', value: stats.soldOut },
-        { label: 'Categories', value: stats.categories },
-        { label: 'No image', value: stats.noImage },
-        { label: 'Missing UZ', value: stats.missingUz },
-        { label: 'Missing RU', value: stats.missingRu },
-        { label: 'Pending reviews', value: stats.pendingReviews },
-        { label: 'Menu views', value: stats.pageViews },
+        { label: 'Total dishes', value: stats.total, icon: <UtensilsCrossed className="h-4 w-4" />, to: '/admin/menu' },
+        { label: 'Published', value: stats.published, icon: <Eye className="h-4 w-4" />, to: '/admin/menu' },
+        { label: 'Hidden', value: stats.hidden, icon: <EyeOff className="h-4 w-4" />, to: '/admin/menu' },
+        { label: 'Sold out', value: stats.soldOut, icon: <Ban className="h-4 w-4" />, to: '/admin/menu' },
+        { label: 'Categories', value: stats.categories, icon: <FolderOpen className="h-4 w-4" />, to: '/admin/categories' },
+        { label: 'No image', value: stats.noImage, icon: <ImageOff className="h-4 w-4" />, to: '/admin/media' },
+        { label: 'Missing UZ', value: stats.missingUz, icon: <Languages className="h-4 w-4" />, to: '/admin/menu' },
+        { label: 'Missing RU', value: stats.missingRu, icon: <Languages className="h-4 w-4" />, to: '/admin/menu' },
+        {
+          label: 'Pending reviews',
+          value: stats.pendingReviews,
+          icon: <MessageSquare className="h-4 w-4" />,
+          to: '/admin/reviews',
+        },
+        { label: 'Menu views', value: stats.pageViews, icon: <ShoppingBag className="h-4 w-4" />, to: '/admin/analytics' },
       ]
     : []
 
   return (
     <div className="space-y-6">
-      <h1 className="font-[family-name:var(--font-heading)] text-3xl">{t.admin.dashboard}</h1>
-      {loading && <p>{t.common.loading}</p>}
-      {error && <p className="text-[var(--color-burgundy)]">{error}</p>}
+      <PageHeader
+        title={t.admin.dashboard}
+        subtitle="Overview of your menu health, content gaps, and recent activity."
+        actions={
+          <Link to="/admin/menu">
+            <Button>Manage menu</Button>
+          </Link>
+        }
+      />
+
+      {loading && <LoadingSkeleton rows={3} />}
+      {error && (
+        <div className="rounded-2xl border border-burgundy/20 bg-burgundy-muted px-4 py-3 text-sm text-burgundy" role="alert">
+          {error}
+        </div>
+      )}
+
       {stats && (
-        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-5">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5">
           {cards.map((c) => (
-            <div key={c.label} className="rounded-2xl bg-white p-4 shadow-sm">
-              <p className="text-xs uppercase tracking-wide text-[var(--color-brown)]/55">{c.label}</p>
-              <p className="mt-2 text-3xl font-semibold text-[var(--color-green-dark)]">{c.value}</p>
-            </div>
+            <Link key={c.label} to={c.to} className="block transition hover:-translate-y-0.5">
+              <StatCard label={c.label} value={c.value} icon={c.icon} />
+            </Link>
           ))}
         </div>
       )}
-      {popular.length > 0 && (
-        <div className="rounded-2xl bg-white p-5 shadow-sm">
-          <h2 className="font-[family-name:var(--font-heading)] text-xl">Popular dishes</h2>
-          <ul className="mt-3 space-y-2">
-            {popular.map((p) => (
-              <li key={p.id} className="text-sm text-[var(--color-brown)]/80">
-                {p.name}
-              </li>
-            ))}
-          </ul>
-        </div>
+
+      {stats && !loading && (
+        <section className="rounded-2xl border border-border bg-white shadow-sm">
+          <div className="border-b border-border px-4 py-3.5 sm:px-5">
+            <h2 className="font-heading text-xl text-green-dark">Popular dishes</h2>
+            <p className="text-sm text-brown-muted">Marked as popular in your menu</p>
+          </div>
+          <div className="p-4 sm:p-5">
+            {popular.length === 0 ? (
+              <EmptyState
+                title="No popular dishes yet"
+                description="Mark dishes as popular from the menu editor."
+                className="border-0 shadow-none"
+              />
+            ) : (
+              <ul className="divide-y divide-border">
+                {popular.map((p, i) => (
+                  <li key={p.id} className="flex items-center gap-3 py-2.5 first:pt-0 last:pb-0">
+                    <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-cream text-xs font-semibold text-brown-muted">
+                      {i + 1}
+                    </span>
+                    <span className="text-sm font-medium text-brown">{p.name}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </section>
       )}
     </div>
   )

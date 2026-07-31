@@ -20,8 +20,11 @@ function PageLoader() {
   const { t } = useTranslation()
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-ivory">
-      <p className="font-body text-lg text-brown">{t.common.loading}</p>
+    <main className="flex min-h-screen min-h-dvh items-center justify-center bg-cream">
+      <div className="flex flex-col items-center gap-3">
+        <div className="h-10 w-10 animate-pulse rounded-2xl bg-green/20" />
+        <p className="font-body text-sm text-brown-muted">{t.common.loading}</p>
+      </div>
     </main>
   )
 }

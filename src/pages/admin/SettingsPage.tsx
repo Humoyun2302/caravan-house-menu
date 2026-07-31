@@ -2,11 +2,33 @@ import { useEffect, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/contexts/AuthContext'
 import { useTranslation } from '@/lib/i18n'
+import {
+  Button,
+  FormField,
+  Input,
+  PageHeader,
+  Select,
+  Tabs,
+  useToast,
+} from '@/components/ui'
+
+const SECTIONS = [
+  { id: 'general', label: 'General' },
+  { id: 'branding', label: 'Branding' },
+  { id: 'contact', label: 'Contact' },
+  { id: 'languages', label: 'Languages' },
+  { id: 'seo', label: 'SEO' },
+] as const
+
+type SectionId = (typeof SECTIONS)[number]['id']
 
 export default function SettingsPage() {
   const { t } = useTranslation()
   const { profile } = useAuth()
+  const toast = useToast()
   const rid = profile?.restaurant_id
+  const [section, setSection] = useState<SectionId>('general')
+  const [saving, setSaving] = useState(false)
   const [form, setForm] = useState({
     name: 'Caravan House',
     subtitle_en: '',
@@ -31,7 +53,6 @@ export default function SettingsPage() {
     seo_description_en: '',
     logo_url: '',
   })
-  const [msg, setMsg] = useState<string | null>(null)
 
   useEffect(() => {
     if (!rid) return
@@ -47,7 +68,7 @@ export default function SettingsPage() {
 
   const save = async () => {
     if (!rid) return
-    setMsg(null)
+    setSaving(true)
     await supabase.from('restaurants').update({ name: form.name }).eq('id', rid)
     const { error } = await supabase
       .from('restaurant_settings')
@@ -75,7 +96,9 @@ export default function SettingsPage() {
         logo_url: form.logo_url,
       })
       .eq('restaurant_id', rid)
-    setMsg(error ? error.message : 'Settings saved')
+    setSaving(false)
+    if (error) toast.error(error.message)
+    else toast.success('Settings saved')
   }
 
   const uploadLogo = async (file: File) => {
@@ -83,58 +106,128 @@ export default function SettingsPage() {
     const path = `${rid}/logo-${Date.now()}.webp`
     const { error } = await supabase.storage.from('restaurant-assets').upload(path, file, { upsert: true })
     if (error) {
-      setMsg(error.message)
+      toast.error(error.message)
       return
     }
     const { data } = supabase.storage.from('restaurant-assets').getPublicUrl(path)
     setForm((f) => ({ ...f, logo_url: data.publicUrl }))
+    toast.success('Logo uploaded — save to apply')
   }
 
-  const field = (key: keyof typeof form, label: string) => (
-    <label className="block text-sm">
-      {label}
-      <input
-        className="mt-1 h-11 w-full rounded-xl border px-3"
+  const field = (key: keyof typeof form, label: string, helper?: string) => (
+    <FormField label={label} helper={helper}>
+      <Input
         value={String(form[key] ?? '')}
         onChange={(e) => setForm({ ...form, [key]: e.target.value })}
       />
-    </label>
+    </FormField>
   )
 
   return (
-    <div className="space-y-4">
-      <h1 className="font-[family-name:var(--font-heading)] text-3xl">{t.admin.settings}</h1>
-      <div className="grid gap-3 rounded-2xl bg-white p-5 shadow-sm md:grid-cols-2">
-        {field('name', 'Restaurant name')}
-        {field('subtitle_en', 'Subtitle EN')}
-        {field('subtitle_uz', 'Subtitle UZ')}
-        {field('subtitle_ru', 'Subtitle RU')}
-        {field('tagline_en', 'Tagline EN')}
-        {field('tagline_uz', 'Tagline UZ')}
-        {field('tagline_ru', 'Tagline RU')}
-        {field('phone_primary', 'Primary phone')}
-        {field('phone_secondary', 'Secondary phone')}
-        {field('instagram', 'Instagram')}
-        {field('address_line', 'Address')}
-        {field('city', 'City')}
-        {field('state', 'State')}
-        {field('postal_code', 'Postal code')}
-        {field('maps_url', 'Maps URL')}
-        {field('currency', 'Currency')}
-        {field('color_primary', 'Primary color')}
-        {field('color_accent', 'Accent color')}
-        {field('seo_title_en', 'SEO title')}
-        {field('seo_description_en', 'SEO description')}
-        {field('logo_url', 'Logo URL')}
-        <label className="block text-sm">
-          Upload logo
-          <input type="file" accept="image/*" className="mt-1 block w-full text-sm" onChange={(e) => e.target.files?.[0] && void uploadLogo(e.target.files[0])} />
-        </label>
+    <div className="space-y-5">
+      <PageHeader
+        title={t.admin.settings}
+        subtitle="Restaurant identity, contact details, branding, and SEO."
+        actions={
+          <Button loading={saving} onClick={() => void save()}>
+            {t.common.save}
+          </Button>
+        }
+      />
+
+      <div className="md:hidden">
+        <FormField label="Settings section">
+          <Select value={section} onChange={(e) => setSection(e.target.value as SectionId)}>
+            {SECTIONS.map((s) => (
+              <option key={s.id} value={s.id}>
+                {s.label}
+              </option>
+            ))}
+          </Select>
+        </FormField>
       </div>
-      <button type="button" onClick={() => void save()} className="rounded-xl bg-[var(--color-green)] px-5 py-2.5 text-white">
-        {t.common.save}
-      </button>
-      {msg && <p className="text-sm">{msg}</p>}
+
+      <div className="hidden md:block">
+        <Tabs
+          value={section}
+          onChange={(id) => setSection(id as SectionId)}
+          tabs={SECTIONS.map((s) => ({ id: s.id, label: s.label }))}
+        />
+      </div>
+
+      <div className="rounded-2xl border border-border bg-white p-4 shadow-sm sm:p-5">
+        {section === 'general' && (
+          <div className="grid gap-3 md:grid-cols-2">
+            {field('name', 'Restaurant name')}
+            {field('currency', 'Currency')}
+            <FormField label="Service fee (cents)">
+              <Input
+                type="number"
+                value={String(form.service_fee_cents ?? 0)}
+                onChange={(e) => setForm({ ...form, service_fee_cents: Number(e.target.value) || 0 })}
+              />
+            </FormField>
+          </div>
+        )}
+
+        {section === 'branding' && (
+          <div className="grid gap-3 md:grid-cols-2">
+            {field('color_primary', 'Primary color')}
+            {field('color_accent', 'Accent color')}
+            {field('logo_url', 'Logo URL')}
+            <FormField label="Upload logo">
+              <Input
+                type="file"
+                accept="image/*"
+                className="pt-2"
+                onChange={(e) => e.target.files?.[0] && void uploadLogo(e.target.files[0])}
+              />
+            </FormField>
+            {form.logo_url && (
+              <div className="md:col-span-2">
+                <img src={form.logo_url} alt="Logo preview" className="h-20 w-20 rounded-2xl object-cover ring-1 ring-border" />
+              </div>
+            )}
+          </div>
+        )}
+
+        {section === 'contact' && (
+          <div className="grid gap-3 md:grid-cols-2">
+            {field('phone_primary', 'Primary phone')}
+            {field('phone_secondary', 'Secondary phone')}
+            {field('instagram', 'Instagram')}
+            {field('address_line', 'Address')}
+            {field('city', 'City')}
+            {field('state', 'State')}
+            {field('postal_code', 'Postal code')}
+            {field('maps_url', 'Maps URL')}
+          </div>
+        )}
+
+        {section === 'languages' && (
+          <div className="grid gap-3 md:grid-cols-2">
+            {field('subtitle_en', 'Subtitle EN')}
+            {field('subtitle_uz', 'Subtitle UZ')}
+            {field('subtitle_ru', 'Subtitle RU')}
+            {field('tagline_en', 'Tagline EN')}
+            {field('tagline_uz', 'Tagline UZ')}
+            {field('tagline_ru', 'Tagline RU')}
+          </div>
+        )}
+
+        {section === 'seo' && (
+          <div className="grid gap-3 md:grid-cols-2">
+            {field('seo_title_en', 'SEO title')}
+            {field('seo_description_en', 'SEO description')}
+          </div>
+        )}
+
+        <div className="sticky bottom-0 mt-6 flex justify-end border-t border-border bg-white/95 pt-4 safe-pb md:static">
+          <Button loading={saving} onClick={() => void save()}>
+            {t.common.save}
+          </Button>
+        </div>
+      </div>
     </div>
   )
 }

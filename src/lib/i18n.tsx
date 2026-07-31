@@ -338,9 +338,10 @@ export function useTranslation() {
 interface LanguageSwitcherProps {
   className?: string
   variant?: 'select' | 'buttons'
+  tone?: 'light' | 'dark'
 }
 
-export function LanguageSwitcher({ className, variant = 'select' }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ className, variant = 'select', tone = 'light' }: LanguageSwitcherProps) {
   const { language, setLanguage, t } = useTranslation()
 
   if (variant === 'buttons') {
@@ -352,10 +353,12 @@ export function LanguageSwitcher({ className, variant = 'select' }: LanguageSwit
             type="button"
             onClick={() => setLanguage(code)}
             className={cn(
-              'rounded px-2 py-1 text-sm transition-colors',
+              'min-h-9 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-gold/50',
               language === code
-                ? 'bg-green text-ivory'
-                : 'bg-cream text-brown hover:bg-gold/20',
+                ? 'bg-green text-ivory shadow-xs'
+                : tone === 'dark'
+                  ? 'bg-white/10 text-ivory/90 hover:bg-white/15 hover:text-ivory'
+                  : 'bg-cream text-brown hover:bg-gold/20',
             )}
             aria-pressed={language === code}
           >
