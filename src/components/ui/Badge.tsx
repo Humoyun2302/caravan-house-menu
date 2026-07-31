@@ -9,7 +9,7 @@ const tones: Record<BadgeTone, string> = {
   danger: 'bg-burgundy-muted text-burgundy ring-burgundy/15',
   info: 'bg-sky-50 text-sky-800 ring-sky-200/80',
   gold: 'bg-gold-muted text-brown ring-gold/25',
-  green: 'bg-green text-ivory ring-green/20',
+  green: 'bg-green text-white ring-green/20',
 }
 
 export function StatusBadge({
@@ -56,7 +56,7 @@ export function FilterChip({
       className={cn(
         'inline-flex h-9 shrink-0 items-center rounded-full px-3.5 text-sm font-medium transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green/30',
         active
-          ? 'bg-green text-ivory shadow-xs'
+          ? 'is-selected bg-green text-white shadow-xs hover:text-white'
           : 'bg-white text-brown ring-1 ring-border hover:bg-cream',
         className,
       )}

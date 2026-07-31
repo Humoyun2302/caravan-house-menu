@@ -149,7 +149,7 @@ export function ConfirmDialog({
             disabled={loading}
             onClick={onConfirm}
             className={cn(
-              'inline-flex h-11 items-center rounded-xl px-4 text-sm font-medium text-white disabled:opacity-55',
+              'inline-flex h-11 items-center rounded-xl px-4 text-sm font-medium text-white hover:text-white disabled:opacity-55',
               danger ? 'bg-burgundy hover:bg-burgundy/90' : 'bg-green hover:bg-green-dark',
             )}
           >

@@ -135,30 +135,44 @@ body {
   min-height: 100dvh;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
-  font-family: var(--font-heading);
-  font-weight: 600;
-  line-height: 1.2;
-  color: var(--color-green-dark);
+@layer base {
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-green-dark);
+  }
+
+  /* Keep link defaults in base so utility classes (text-white, text-ivory) can override */
+  a {
+    color: var(--color-green);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-gold);
+  }
+
+  button {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-green);
+    outline-offset: 2px;
+  }
 }
 
-a {
-  color: var(--color-green);
-  text-decoration: none;
-}
-
-button {
-  font-family: inherit;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-green);
-  outline-offset: 2px;
+/* Selected / active control on green surfaces — always readable */
+.is-selected,
+[aria-pressed='true'].bg-green,
+[aria-selected='true'].bg-green {
+  color: #fffef9 !important;
 }
 
 /* Utility helpers */

@@ -120,8 +120,8 @@ export function Tabs({
           className={cn(
             'inline-flex h-9 shrink-0 items-center gap-1.5 rounded-lg px-3.5 text-sm font-medium transition',
             value === tab.id
-              ? 'bg-white text-green-dark shadow-xs'
-              : 'text-brown-muted hover:text-brown',
+              ? 'is-selected bg-green text-white shadow-xs hover:text-white'
+              : 'text-brown-muted hover:bg-white/70 hover:text-brown',
           )}
         >
           {tab.label}
