@@ -9,9 +9,7 @@ import {
   Menu,
   MessageSquare,
   Settings,
-  Upload,
   UtensilsCrossed,
-  Users,
   X,
 } from 'lucide-react'
 import { useAuth } from '@/contexts/AuthContext'
@@ -27,8 +25,6 @@ const navItems = [
   { to: '/admin/reviews', end: false, icon: MessageSquare, labelKey: 'reviews' as const },
   { to: '/admin/analytics', end: false, icon: BarChart3, labelKey: 'analytics' as const },
   { to: '/admin/settings', end: false, icon: Settings, labelKey: 'settings' as const },
-  { to: '/admin/import', end: false, icon: Upload, labelKey: 'import' as const },
-  { to: '/admin/users', end: false, icon: Users, labelKey: 'users' as const },
 ]
 
 function usePageTitle(pathname: string, labels: Record<string, string>) {
