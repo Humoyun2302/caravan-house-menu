@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { supabase } from '@/lib/supabase'
 import { RESTAURANT_ID } from '@/lib/constants'
+import { pickPrimaryDishImage } from '@/lib/menuImage'
+import { MENU_DATA_CHANGED_EVENT } from '@/lib/replacePrimaryDishImage'
 import type { Language } from '@/types/database'
 
 export type MenuDish = {
@@ -85,6 +87,7 @@ export function useMenuData(lang: Language) {
           .eq('restaurant_id', RESTAURANT_ID)
           .eq('published', true)
           .is('archived_at', null)
+          .eq('dish_images.is_primary', true)
           .order('sort_order'),
       ])
 
@@ -121,8 +124,14 @@ export function useMenuData(lang: Language) {
           d.dish_translations as { language: string; name: string; description: string }[],
           lang,
         )
-        const imgs = (d.dish_images as { public_url: string; alt_text: string | null; is_primary: boolean; sort_order: number }[]) || []
-        const primary = imgs.find((i) => i.is_primary) || imgs.sort((a, b) => a.sort_order - b.sort_order)[0]
+        const imgs =
+          (d.dish_images as {
+            public_url: string
+            alt_text: string | null
+            is_primary: boolean
+            sort_order: number
+          }[]) || []
+        const primary = pickPrimaryDishImage(imgs)
         return {
           id: d.id,
           slug: d.slug,
@@ -170,6 +179,14 @@ export function useMenuData(lang: Language) {
 
   useEffect(() => {
     void load()
+  }, [load])
+
+  useEffect(() => {
+    const onMenuChanged = () => {
+      void load()
+    }
+    window.addEventListener(MENU_DATA_CHANGED_EVENT, onMenuChanged)
+    return () => window.removeEventListener(MENU_DATA_CHANGED_EVENT, onMenuChanged)
   }, [load])
 
   const allDishes = useMemo(() => categories.flatMap((c) => c.dishes), [categories])

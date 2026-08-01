@@ -145,8 +145,10 @@ export type DishTranslation = {
 
 export type DishImage = {
   id: string
+  restaurant_id: string
   dish_id: string
-  url: string
+  storage_path: string | null
+  public_url: string
   alt_text: string | null
   sort_order: number
   is_primary: boolean

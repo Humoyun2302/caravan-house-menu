@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Archive,
   Copy,
@@ -13,12 +13,17 @@ import {
   ArrowUp,
   ArrowDown,
   X,
+  Upload,
 } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
 import { useAuth } from '@/contexts/AuthContext'
 import { useTranslation } from '@/lib/i18n'
 import { formatPrice } from '@/lib/format'
 import { writeAuditLog } from '@/lib/admin'
+import {
+  notifyMenuDataChanged,
+  replacePrimaryDishImage,
+} from '@/lib/replacePrimaryDishImage'
 import {
   Button,
   ConfirmDialog,
@@ -54,6 +59,12 @@ type DishRow = {
 }
 
 type CategoryOpt = { id: string; slug: string; name: string }
+
+type PrimaryImage = {
+  id: string
+  public_url: string
+  alt_text: string | null
+}
 
 const emptyForm = {
   name_en: '',
@@ -109,6 +120,9 @@ export default function MenuPage() {
   const [selected, setSelected] = useState<Set<string>>(new Set())
   const [confirm, setConfirm] = useState<{ type: 'delete' | 'archive'; dish: DishRow } | null>(null)
   const [filtersOpen, setFiltersOpen] = useState(false)
+  const [primaryImage, setPrimaryImage] = useState<PrimaryImage | null>(null)
+  const [imageUploading, setImageUploading] = useState(false)
+  const primaryImageInputRef = useRef<HTMLInputElement>(null)
 
   const load = useCallback(async () => {
     if (!rid) return
@@ -163,8 +177,9 @@ export default function MenuPage() {
     return !name?.trim()
   }
 
-  const openEdit = (dish: DishRow | 'new') => {
+  const openEdit = async (dish: DishRow | 'new') => {
     setLangTab('en')
+    setPrimaryImage(null)
     if (dish === 'new') {
       setEditing('new')
       setForm({ ...emptyForm, category_id: categories[0]?.id || '' })
@@ -191,6 +206,47 @@ export default function MenuPage() {
       vegetarian: false,
       spicy: false,
     })
+
+    if (rid) {
+      const { data } = await supabase
+        .from('dish_images')
+        .select('id, public_url, alt_text')
+        .eq('restaurant_id', rid)
+        .eq('dish_id', dish.id)
+        .eq('is_primary', true)
+        .maybeSingle()
+      if (data) setPrimaryImage(data)
+    }
+  }
+
+  const replacePrimaryImage = async (file: File) => {
+    if (!rid || typeof editing !== 'object' || !editing) return
+    setImageUploading(true)
+    try {
+      const result = await replacePrimaryDishImage({
+        restaurantId: rid,
+        dishId: editing.id,
+        file,
+      })
+      if (!result.ok) {
+        toast.error(
+          result.code === 'unsupported_type'
+            ? t.admin.unsupportedImageType
+            : result.error || t.common.error,
+        )
+        return
+      }
+      setPrimaryImage({
+        id: result.image.id,
+        public_url: result.image.publicUrl,
+        alt_text: file.name,
+      })
+      toast.success(t.admin.imageReplaced)
+      notifyMenuDataChanged()
+    } finally {
+      setImageUploading(false)
+      if (primaryImageInputRef.current) primaryImageInputRef.current.value = ''
+    }
   }
 
   const save = async () => {
@@ -729,6 +785,73 @@ export default function MenuPage() {
               <Input value={form.unit} onChange={(e) => setForm({ ...form, unit: e.target.value })} />
             </FormField>
           </div>
+
+          {typeof editing === 'object' && editing && (
+            <div className="space-y-2 rounded-xl border border-border bg-cream/30 p-3">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-sm font-medium text-brown">Primary image</p>
+                <span className="rounded-md bg-green/15 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-green">
+                  Primary
+                </span>
+              </div>
+              {primaryImage ? (
+                <div className="flex items-start gap-3">
+                  <img
+                    src={primaryImage.public_url}
+                    alt={primaryImage.alt_text || form.name_en || editing.slug}
+                    className="h-20 w-20 rounded-lg object-cover"
+                  />
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <p className="text-xs text-brown-muted">
+                      Uploading a new image will replace the current image.
+                    </p>
+                    <label
+                      className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-border bg-white px-3 text-sm text-brown ${
+                        imageUploading ? 'pointer-events-none opacity-70' : ''
+                      }`}
+                    >
+                      <Upload className="h-3.5 w-3.5" />
+                      {imageUploading ? t.admin.uploading : 'Replace primary image'}
+                      <input
+                        ref={primaryImageInputRef}
+                        type="file"
+                        accept="image/jpeg,image/png,image/webp"
+                        className="sr-only"
+                        disabled={imageUploading}
+                        onChange={(e) => {
+                          const next = e.target.files?.[0]
+                          if (next) void replacePrimaryImage(next)
+                        }}
+                      />
+                    </label>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-2">
+                  <p className="text-xs text-brown-muted">No primary image yet.</p>
+                  <label
+                    className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-lg border border-border bg-white px-3 text-sm text-brown ${
+                      imageUploading ? 'pointer-events-none opacity-70' : ''
+                    }`}
+                  >
+                    <Upload className="h-3.5 w-3.5" />
+                    {imageUploading ? t.admin.uploading : 'Upload primary image'}
+                    <input
+                      ref={primaryImageInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp"
+                      className="sr-only"
+                      disabled={imageUploading}
+                      onChange={(e) => {
+                        const next = e.target.files?.[0]
+                        if (next) void replacePrimaryImage(next)
+                      }}
+                    />
+                  </label>
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
             {(

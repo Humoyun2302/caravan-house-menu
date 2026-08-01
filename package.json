@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "import:menu": "tsx scripts/import-menu.ts",
-    "process:images": "tsx scripts/process-images.ts"
+    "process:images": "tsx scripts/process-images.ts",
+    "cleanup:orphan-images": "tsx scripts/cleanup-orphan-dish-images.ts"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.5.7",
