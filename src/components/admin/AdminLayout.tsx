@@ -7,7 +7,6 @@ import {
   LayoutDashboard,
   LogOut,
   Menu,
-  MessageSquare,
   Settings,
   UtensilsCrossed,
   X,
@@ -22,7 +21,6 @@ const navItems = [
   { to: '/admin/menu', end: false, icon: UtensilsCrossed, labelKey: 'menu' as const },
   { to: '/admin/categories', end: false, icon: FolderOpen, labelKey: 'categories' as const },
   { to: '/admin/media', end: false, icon: Image, labelKey: 'media' as const },
-  { to: '/admin/reviews', end: false, icon: MessageSquare, labelKey: 'reviews' as const },
   { to: '/admin/analytics', end: false, icon: BarChart3, labelKey: 'analytics' as const },
   { to: '/admin/settings', end: false, icon: Settings, labelKey: 'settings' as const },
 ]

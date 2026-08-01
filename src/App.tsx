@@ -9,7 +9,6 @@ import CategoriesPage from '@/pages/admin/CategoriesPage'
 import DashboardPage from '@/pages/admin/DashboardPage'
 import MediaPage from '@/pages/admin/MediaPage'
 import MenuPage from '@/pages/admin/MenuPage'
-import ReviewsPage from '@/pages/admin/ReviewsPage'
 import SettingsPage from '@/pages/admin/SettingsPage'
 
 const PublicMenuPage = lazy(() => import('@/pages/PublicMenuPage'))
@@ -48,7 +47,6 @@ export default function App() {
             <Route path="menu" element={<MenuPage />} />
             <Route path="categories" element={<CategoriesPage />} />
             <Route path="media" element={<MediaPage />} />
-            <Route path="reviews" element={<ReviewsPage />} />
             <Route path="analytics" element={<AnalyticsPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>

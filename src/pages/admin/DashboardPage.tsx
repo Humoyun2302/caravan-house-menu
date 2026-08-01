@@ -5,7 +5,6 @@ import {
   FolderOpen,
   ImageOff,
   Languages,
-  MessageSquare,
   ShoppingBag,
   UtensilsCrossed,
   Ban,
@@ -25,7 +24,6 @@ type Stats = {
   noImage: number
   missingUz: number
   missingRu: number
-  pendingReviews: number
   pageViews: number
 }
 
@@ -45,15 +43,10 @@ export default function DashboardPage() {
       setLoading(true)
       setError(null)
       try {
-        const [dishesRes, catsRes, reviewsRes, viewsRes, popularRes, translationsRes, imagesRes] =
+        const [dishesRes, catsRes, viewsRes, popularRes, translationsRes, imagesRes] =
           await Promise.all([
             supabase.from('dishes').select('id, published, sold_out, popular, archived_at').eq('restaurant_id', rid),
             supabase.from('categories').select('id').eq('restaurant_id', rid).is('archived_at', null),
-            supabase
-              .from('reviews')
-              .select('id', { count: 'exact', head: true })
-              .eq('restaurant_id', rid)
-              .eq('status', 'pending'),
             supabase
               .from('analytics_events')
               .select('id', { count: 'exact', head: true })
@@ -86,7 +79,6 @@ export default function DashboardPage() {
           noImage: [...dishIds].filter((id) => !withImage.has(id)).length,
           missingUz: [...dishIds].filter((id) => !uz.has(id)).length,
           missingRu: [...dishIds].filter((id) => !ru.has(id)).length,
-          pendingReviews: reviewsRes.count || 0,
           pageViews: viewsRes.count || 0,
         })
 
@@ -117,12 +109,6 @@ export default function DashboardPage() {
         { label: 'No image', value: stats.noImage, icon: <ImageOff className="h-4 w-4" />, to: '/admin/media' },
         { label: 'Missing UZ', value: stats.missingUz, icon: <Languages className="h-4 w-4" />, to: '/admin/menu' },
         { label: 'Missing RU', value: stats.missingRu, icon: <Languages className="h-4 w-4" />, to: '/admin/menu' },
-        {
-          label: 'Pending reviews',
-          value: stats.pendingReviews,
-          icon: <MessageSquare className="h-4 w-4" />,
-          to: '/admin/reviews',
-        },
         { label: 'Menu views', value: stats.pageViews, icon: <ShoppingBag className="h-4 w-4" />, to: '/admin/analytics' },
       ]
     : []

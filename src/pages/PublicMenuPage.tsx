@@ -40,16 +40,16 @@ function DishCard({ dish, currency, onOpen }: { dish: MenuDish; currency: string
         dish.sold_out && 'opacity-80',
       )}
     >
-      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-cream">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-white">
         {dish.image_url ? (
           <img
             src={dish.image_url}
             alt={dish.image_alt || dish.name}
             loading="lazy"
-            className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            className="h-full w-full object-contain p-1 transition duration-500 group-hover:scale-[1.02]"
           />
         ) : (
-          <div className="flex h-full items-center justify-center px-3 text-center text-sm text-brown/35">
+          <div className="flex h-full items-center justify-center bg-cream px-3 text-center text-sm text-brown/35">
             {dish.name}
           </div>
         )}
@@ -138,12 +138,12 @@ function DishModal({
     >
       <button type="button" className="absolute inset-0 bg-brown/45 backdrop-blur-[2px]" aria-label={t.common.close} onClick={onClose} />
       <div className="relative z-10 flex max-h-[min(92dvh,900px)] w-full max-w-lg flex-col overflow-hidden rounded-t-3xl bg-ivory shadow-lg sm:rounded-3xl">
-        <div className="relative shrink-0">
+        <div className="relative shrink-0 bg-white">
           {dish.image_url ? (
             <img
               src={dish.image_url}
               alt={dish.image_alt || dish.name}
-              className="aspect-[4/3] w-full object-cover"
+              className="aspect-[4/3] w-full object-contain p-2"
             />
           ) : (
             <div className="flex aspect-[4/3] items-center justify-center bg-cream text-brown/40">{dish.name}</div>
@@ -248,24 +248,13 @@ export default function PublicMenuPage() {
           <div className="mb-5 flex w-full items-center justify-end">
             <LanguageSwitcher variant="buttons" className="rounded-full bg-white/90 p-1 shadow-sm ring-1 ring-border" />
           </div>
-          {settings?.logo_url ? (
-            <img
-              src={settings.logo_url}
-              alt=""
-              className="mb-4 h-24 w-24 rounded-full object-cover shadow-md ring-2 ring-gold/30 sm:h-28 sm:w-28"
-            />
-          ) : (
-            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full bg-green-dark text-ivory shadow-md sm:h-24 sm:w-24">
-              <span className="font-display text-3xl font-semibold">CH</span>
-            </div>
-          )}
-          <h1 className="font-display text-4xl font-semibold tracking-tight text-brown sm:text-5xl md:text-6xl">
-            {restaurantName}
-          </h1>
-          <p className="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-green">
-            {settings?.subtitle || t.tagline}
-          </p>
-          <p className="mt-2 max-w-md text-base text-brown/75">{settings?.tagline || t.subtitle}</p>
+          <img
+            src="/images/caravan-house-logo.png"
+            alt="Caravan House"
+            className="mb-4 h-auto w-auto max-w-[min(100%,22rem)] object-contain sm:max-w-[min(100%,26rem)]"
+          />
+          <h1 className="sr-only">{restaurantName}</h1>
+          <p className="mt-1 max-w-md text-base text-brown/75">{settings?.tagline || t.subtitle}</p>
           <div className="mt-5 h-px w-24 bg-gradient-to-r from-transparent via-gold to-transparent" />
 
           <div className="mt-5 flex flex-wrap items-center justify-center gap-2">

@@ -170,6 +170,8 @@ async function main() {
     }
 
     if (hasImage) {
+      // Local static assets use ASCII-safe slug keys only (never raw upload filenames).
+      const storagePath = `local:${dish.slug}.webp`
       const { data: imgs } = await supabase
         .from('dish_images')
         .select('id')
@@ -181,7 +183,7 @@ async function main() {
           .from('dish_images')
           .update({
             public_url: publicUrl,
-            storage_path: `local:${dish.slug}.webp`,
+            storage_path: storagePath,
             alt_text: dish.translations.en.name,
             width: 800,
             height: 800,
@@ -192,7 +194,7 @@ async function main() {
           restaurant_id: RESTAURANT_ID,
           dish_id: dishId!,
           public_url: publicUrl,
-          storage_path: `local:${dish.slug}.webp`,
+          storage_path: storagePath,
           alt_text: dish.translations.en.name,
           sort_order: 0,
           is_primary: true,

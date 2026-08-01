@@ -14,7 +14,6 @@ import {
 
 const SECTIONS = [
   { id: 'general', label: 'General' },
-  { id: 'branding', label: 'Branding' },
   { id: 'contact', label: 'Contact' },
   { id: 'languages', label: 'Languages' },
   { id: 'seo', label: 'SEO' },
@@ -46,12 +45,9 @@ export default function SettingsPage() {
     postal_code: '',
     maps_url: '',
     currency: 'USD',
-    color_primary: '#1B5E3B',
-    color_accent: '#C4A35A',
     service_fee_cents: 0,
     seo_title_en: '',
     seo_description_en: '',
-    logo_url: '',
   })
 
   useEffect(() => {
@@ -88,30 +84,14 @@ export default function SettingsPage() {
         postal_code: form.postal_code,
         maps_url: form.maps_url,
         currency: form.currency,
-        color_primary: form.color_primary,
-        color_accent: form.color_accent,
         service_fee_cents: Number(form.service_fee_cents) || 0,
         seo_title_en: form.seo_title_en,
         seo_description_en: form.seo_description_en,
-        logo_url: form.logo_url,
       })
       .eq('restaurant_id', rid)
     setSaving(false)
     if (error) toast.error(error.message)
     else toast.success('Settings saved')
-  }
-
-  const uploadLogo = async (file: File) => {
-    if (!rid) return
-    const path = `${rid}/logo-${Date.now()}.webp`
-    const { error } = await supabase.storage.from('restaurant-assets').upload(path, file, { upsert: true })
-    if (error) {
-      toast.error(error.message)
-      return
-    }
-    const { data } = supabase.storage.from('restaurant-assets').getPublicUrl(path)
-    setForm((f) => ({ ...f, logo_url: data.publicUrl }))
-    toast.success('Logo uploaded — save to apply')
   }
 
   const field = (key: keyof typeof form, label: string, helper?: string) => (
@@ -127,7 +107,7 @@ export default function SettingsPage() {
     <div className="space-y-5">
       <PageHeader
         title={t.admin.settings}
-        subtitle="Restaurant identity, contact details, branding, and SEO."
+        subtitle="Restaurant identity, contact details, languages, and SEO."
         actions={
           <Button loading={saving} onClick={() => void save()}>
             {t.common.save}
@@ -167,27 +147,6 @@ export default function SettingsPage() {
                 onChange={(e) => setForm({ ...form, service_fee_cents: Number(e.target.value) || 0 })}
               />
             </FormField>
-          </div>
-        )}
-
-        {section === 'branding' && (
-          <div className="grid gap-3 md:grid-cols-2">
-            {field('color_primary', 'Primary color')}
-            {field('color_accent', 'Accent color')}
-            {field('logo_url', 'Logo URL')}
-            <FormField label="Upload logo">
-              <Input
-                type="file"
-                accept="image/*"
-                className="pt-2"
-                onChange={(e) => e.target.files?.[0] && void uploadLogo(e.target.files[0])}
-              />
-            </FormField>
-            {form.logo_url && (
-              <div className="md:col-span-2">
-                <img src={form.logo_url} alt="Logo preview" className="h-20 w-20 rounded-2xl object-cover ring-1 ring-border" />
-              </div>
-            )}
           </div>
         )}
 

@@ -1,6 +1,11 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ImagePlus, Trash2, Upload, ZoomIn } from 'lucide-react'
 import { supabase } from '@/lib/supabase'
+import {
+  DISH_IMAGES_BUCKET,
+  removeStorageObject,
+  uploadDishImage,
+} from '@/lib/storageUpload'
 import { useAuth } from '@/contexts/AuthContext'
 import { useTranslation } from '@/lib/i18n'
 import {
@@ -19,6 +24,7 @@ import {
 type Img = {
   id: string
   public_url: string
+  storage_path: string | null
   alt_text: string | null
   dish_id: string
   dishes?: { slug: string; dish_translations?: { language: string; name: string }[] } | null
@@ -29,6 +35,7 @@ export default function MediaPage() {
   const { profile } = useAuth()
   const toast = useToast()
   const rid = profile?.restaurant_id
+  const fileInputRef = useRef<HTMLInputElement>(null)
   const [images, setImages] = useState<Img[]>([])
   const [dishId, setDishId] = useState('')
   const [dishes, setDishes] = useState<{ id: string; name: string }[]>([])
@@ -43,7 +50,7 @@ export default function MediaPage() {
     const [imgRes, dishRes] = await Promise.all([
       supabase
         .from('dish_images')
-        .select('id, public_url, alt_text, dish_id, dishes(slug, dish_translations(language, name))')
+        .select('id, public_url, storage_path, alt_text, dish_id, dishes(slug, dish_translations(language, name))')
         .eq('restaurant_id', rid)
         .order('created_at', { ascending: false }),
       supabase.from('dishes').select('id, dish_translations(language, name)').eq('restaurant_id', rid).is('archived_at', null),
@@ -64,31 +71,51 @@ export default function MediaPage() {
 
   const upload = async (file: File) => {
     if (!rid || !dishId) {
-      toast.error('Select a dish first')
+      toast.error(t.admin.selectDishFirst)
       return
     }
+
     setUploading(true)
-    const path = `${rid}/${dishId}/${Date.now()}-${file.name}`
-    const { error } = await supabase.storage.from('dish-images').upload(path, file)
-    if (error) {
-      toast.error(error.message)
+    try {
+      const uploaded = await uploadDishImage({
+        restaurantId: rid,
+        dishId,
+        file,
+      })
+
+      if (!uploaded.ok) {
+        toast.error(
+          uploaded.code === 'unsupported_type'
+            ? t.admin.unsupportedImageType
+            : uploaded.error || t.common.error,
+        )
+        return
+      }
+
+      const { error: insertError } = await supabase.from('dish_images').insert({
+        restaurant_id: rid,
+        dish_id: dishId,
+        storage_path: uploaded.storagePath,
+        public_url: uploaded.publicUrl,
+        // Keep original filename as optional metadata only — never in the storage key
+        alt_text: file.name,
+        is_primary: true,
+        sort_order: 0,
+      })
+
+      if (insertError) {
+        await removeStorageObject(DISH_IMAGES_BUCKET, uploaded.storagePath)
+        toast.error(insertError.message)
+        return
+      }
+
+      await supabase.from('dishes').update({ image_status: 'ready' }).eq('id', dishId)
+      toast.success(t.admin.imageUploaded)
+      if (fileInputRef.current) fileInputRef.current.value = ''
+      await load()
+    } finally {
       setUploading(false)
-      return
     }
-    const { data } = supabase.storage.from('dish-images').getPublicUrl(path)
-    await supabase.from('dish_images').insert({
-      restaurant_id: rid,
-      dish_id: dishId,
-      storage_path: path,
-      public_url: data.publicUrl,
-      alt_text: file.name,
-      is_primary: true,
-      sort_order: 0,
-    })
-    await supabase.from('dishes').update({ image_status: 'ready' }).eq('id', dishId)
-    toast.success('Image uploaded')
-    setUploading(false)
-    await load()
   }
 
   return (
@@ -101,7 +128,7 @@ export default function MediaPage() {
       <SectionCard title="Upload image">
         <div className="grid gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
           <FormField label="Assign to dish" required>
-            <Select value={dishId} onChange={(e) => setDishId(e.target.value)}>
+            <Select value={dishId} onChange={(e) => setDishId(e.target.value)} disabled={uploading}>
               <option value="">Select dish</option>
               {dishes.map((d) => (
                 <option key={d.id} value={d.id}>
@@ -110,18 +137,31 @@ export default function MediaPage() {
               ))}
             </Select>
           </FormField>
-          <label className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-green px-4 text-sm font-medium text-ivory shadow-xs hover:bg-green-dark">
+          <label
+            className={`inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-green px-4 text-sm font-medium text-ivory shadow-xs hover:bg-green-dark ${
+              uploading ? 'pointer-events-none opacity-70' : 'cursor-pointer'
+            }`}
+          >
             <Upload className="h-4 w-4" />
-            {uploading ? 'Uploading…' : 'Choose file'}
+            {uploading ? t.admin.uploading : t.admin.chooseFile}
             <input
+              ref={fileInputRef}
               type="file"
-              accept="image/*"
+              accept="image/jpeg,image/png,image/webp"
               className="sr-only"
               disabled={uploading}
-              onChange={(e) => e.target.files?.[0] && void upload(e.target.files[0])}
+              onChange={(e) => {
+                const next = e.target.files?.[0]
+                if (next) void upload(next)
+              }}
             />
           </label>
         </div>
+        {uploading && (
+          <p className="mt-3 text-sm text-brown-muted" role="status" aria-live="polite">
+            {t.admin.uploading}
+          </p>
+        )}
       </SectionCard>
 
       {loading ? (
@@ -187,13 +227,16 @@ export default function MediaPage() {
         open={!!toDelete}
         onClose={() => setToDelete(null)}
         title="Delete image?"
-        description="This removes the image record. Storage cleanup may be needed separately."
+        description="This removes the image record and the file from storage."
         confirmLabel="Delete"
         danger
         onConfirm={async () => {
           if (!toDelete || !rid) return
+          if (toDelete.storage_path) {
+            await removeStorageObject(DISH_IMAGES_BUCKET, toDelete.storage_path)
+          }
           await supabase.from('dish_images').delete().eq('id', toDelete.id).eq('restaurant_id', rid)
-          toast.success('Image deleted')
+          toast.success(t.admin.imageDeleted)
           setToDelete(null)
           await load()
         }}
